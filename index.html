@@ -512,28 +512,94 @@
      fica numa linha enquanto nome longo ("Yo!Frango frito e comida Coreana")
      quebra em duas — sem isto, a segunda fileira ficava 19px mais baixa que a
      primeira e a vitrine parecia desalinhada. */
-  .lojas { display: grid; gap: .9rem; margin-top: 2.5rem; justify-items: center;
+  .lojas { display: grid; gap: 1.1rem; margin-top: 2.5rem; justify-items: center;
            grid-auto-rows: 1fr;
            grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
-  .loja { display: flex; flex-direction: column; align-items: center; text-align: center;
-          gap: .7rem; padding: 1.2rem .8rem; border: 1px solid var(--linha);
-          border-radius: 5px; background: var(--fundo); text-decoration: none;
-          color: inherit; width: 100%; max-width: 14rem;
-          transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-  .loja:hover { transform: translateY(-3px); border-color: var(--brasa);
-                box-shadow: 0 12px 28px rgba(15,26,33,.10); }
+  /* ── A VITRINE É A PROVA, ENTÃO ELA TEM QUE PARECER VIVA ──────────────
+     Até 14/12/2026 cada loja era um retângulo cinza chapado, e onze deles
+     juntos liam-se como uma TABELA — a seção que prova que a plataforma tem
+     gente dentro era a mais apagada da página. Agora o cartão tem relevo em
+     repouso e acende no hover, e quem está aberta AGORA diz isso. */
+  .loja { position: relative; display: flex; flex-direction: column; align-items: center;
+          text-align: center; gap: .65rem; padding: 1.35rem .8rem 1.15rem;
+          border: 1px solid var(--linha); border-radius: 12px;
+          background: linear-gradient(180deg, #fff 0%, var(--fundo-2) 100%);
+          text-decoration: none; color: inherit; width: 100%; max-width: 14rem;
+          box-shadow: 0 1px 2px rgba(15,26,33,.04), 0 6px 16px rgba(15,26,33,.05);
+          transition: transform .24s cubic-bezier(.2,.7,.3,1),
+                      box-shadow .24s ease, border-color .24s ease; }
+  .loja:hover { transform: translateY(-6px); border-color: var(--brasa);
+                box-shadow: 0 2px 4px rgba(249,115,22,.10),
+                            0 20px 38px rgba(15,26,33,.14); }
+  /* O halo só existe no hover e fica ATRÁS do cartão (z-index negativo num
+     ::before posicionado): desenhar luz laranja no fundo de todos os onze
+     cartões o tempo todo transforma brilho em papel de parede. */
+  .loja::before { content: ""; position: absolute; inset: -1px; border-radius: 13px;
+                  background: radial-gradient(60% 60% at 50% 0%, rgba(249,115,22,.14), transparent 70%);
+                  opacity: 0; transition: opacity .24s ease; pointer-events: none; }
+  .loja:hover::before { opacity: 1; }
+
+  /* ── "ABERTA AGORA" ───────────────────────────────────────────────────
+     O dado vem do MESMO motor de horário que o app usa (`is_open`), então a
+     página não tem opinião própria sobre quem está aberto — ela repete a do
+     sistema. É o único elemento da home que muda sozinho ao longo do dia, e
+     é o que faz o site parecer uma cidade em vez de um folheto. */
+  .loja .selo { position: absolute; top: .55rem; right: .55rem;
+                display: inline-flex; align-items: center; gap: .3rem;
+                font-family: var(--mono); font-size: .56rem; letter-spacing: .09em;
+                text-transform: uppercase; font-weight: 700;
+                padding: .2rem .45rem; border-radius: 999px; }
+  .loja .selo-aberta { color: #15803D; background: #DCFCE7; border: 1px solid #86EFAC; }
+  .loja .selo-aberta i { width: .33rem; height: .33rem; border-radius: 50%;
+                         background: #22C55E; display: block;
+                         animation: pulsa 2s ease-in-out infinite; }
+  /* Promo no canto ESQUERDO, oposto ao "Aberta". A primeira versão pendurava
+     a pílula meio pra fora da borda de baixo: bonito num cartão isolado, mas
+     na grade ela invadia o espaço da linha seguinte, e numa loja com nome de
+     duas linhas chegava a encostar. Nos cantos opostos as duas convivem sem
+     se tocar, e o cartão continua sendo um retângulo. */
+  .loja .selo-promo { color: #fff; background: var(--brasa);
+                      left: .55rem; right: auto; white-space: nowrap;
+                      box-shadow: 0 2px 8px rgba(249,115,22,.35); }
+  @keyframes pulsa { 0%,100% { opacity: 1; transform: scale(1); }
+                     50%     { opacity: .45; transform: scale(.82); } }
+  /* Quem pediu menos animação não recebe o pulso: o ponto fica aceso e a
+     informação ("está aberta") chega inteira do mesmo jeito. */
+  @media (prefers-reduced-motion: reduce) {
+    .loja .selo-aberta i { animation: none; }
+    .loja { transition: none; }
+  }
+
+  /* Resumo acima da grade. Só aparece com pelo menos uma loja aberta — de
+     madrugada "0 abertas agora" seria a primeira coisa que o visitante lê,
+     e a verdade ali é desanimadora sem ser útil. */
+  .lojas-agora { display: inline-flex; align-items: center; gap: .45rem;
+                 margin-top: 1.1rem; padding: .35rem .7rem; border-radius: 999px;
+                 background: #DCFCE7; border: 1px solid #86EFAC; color: #15803D;
+                 font-family: var(--mono); font-size: .68rem; letter-spacing: .07em;
+                 text-transform: uppercase; font-weight: 700; }
+  .lojas-agora i { width: .4rem; height: .4rem; border-radius: 50%; background: #22C55E;
+                   display: block; animation: pulsa 2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .lojas-agora i { animation: none; } }
   /* Quadrado fixo com object-fit: as logos dos parceiros vêm em proporções
      imprevisíveis (quadrada, banner deitado, retrato). Sem isto a fila fica
      com alturas diferentes e parece desmontada. `contain` e não `cover`
      porque cortar a marca de um parceiro é pior que sobrar espaço. */
-  .loja .marca { width: 4.5rem; height: 4.5rem; border-radius: 5px; background: var(--fundo-3);
+  .loja .marca { width: 5rem; height: 5rem; border-radius: 10px; background: #fff;
+                 border: 1px solid var(--linha); padding: .35rem;
+                 box-shadow: inset 0 1px 3px rgba(15,26,33,.05);
                  display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .loja .marca img { width: 100%; height: 100%; object-fit: contain; display: block; }
   /* Reserva: loja sem logo mostra a inicial em vez de um quadrado vazio. */
   .loja .marca b { font-family: var(--display); font-size: 1.6rem; color: var(--brasa-texto); }
-  .loja .nome { font-weight: 600; font-size: .92rem; line-height: 1.3; }
+  .loja .nome { font-weight: 700; font-size: .95rem; line-height: 1.3; }
+  /* `margin-top: auto` empurra o segmento pro fim do cartão. Sem isto, um
+     nome de duas linhas ("Me Mimei Confeitaria") desce o RESTAURANTE · LAGES
+     dele, e na fila os rótulos ficavam em alturas diferentes — os cartões
+     tinham a mesma altura e mesmo assim a grade parecia torta. */
   .loja .seg { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em;
-               text-transform: uppercase; color: var(--musgo); }
+               text-transform: uppercase; color: var(--musgo); margin-top: auto;
+               padding-top: .15rem; }
   .perfis-web a { color: var(--brasa-texto); font-weight: 600; text-decoration: none;
                   border-bottom: 1px solid currentColor; }
   .perfis-web a:hover { color: var(--tinta); }
@@ -774,7 +840,7 @@
           <p>Restaurante, padaria, pet shop ou mercado: painel de pedidos, cardápio, cupons seus e repasse semanal com cada centavo discriminado.</p>
           <span class="seta">Baixar o Inksa Parceiro →</span></div>
       </a>
-      <a class="perfil revela" href="https://clientes.inksadelivery.com.br">
+      <a class="perfil revela" href="https://clientes.inksadelivery.com.br/?de=site-navegador">
         <div class="capa"><img src="/assets/1e4b0a1a2e.jpg" alt="Bolsa térmica Inksa Delivery" width="720" height="540" decoding="async" loading="lazy"></div>
         <div class="txt"><h3>Não quero instalar app</h3>
           <p>É o mesmo aplicativo do cliente, aberto no navegador. Sem baixar nada, sem ocupar espaço — funciona no celular e no computador.</p>
@@ -1413,7 +1479,7 @@
         <a href="https://play.google.com/store/apps/details?id=com.inksa.restaurante">Inksa Parceiro</a>
         <!-- Faltava. São três apps publicados, e o rodapé listava dois. -->
         <a href="https://play.google.com/store/apps/details?id=com.inksa.entregador">Inksa Entregador</a>
-        <a href="https://clientes.inksadelivery.com.br">Pedir pelo navegador</a>
+        <a href="https://clientes.inksadelivery.com.br/?de=site-rodape">Pedir pelo navegador</a>
         <a href="/api">API para sistemas de loja</a></div>
       <div><h3>Fale com a gente</h3>
         <a href="https://wa.me/5549998292320">WhatsApp (49) 99829-2320</a>
@@ -1465,6 +1531,9 @@
 
 <script>
     var API = "https://inksa-auth-flask-dev.onrender.com";
+    /* O app do cliente, pra montar link de loja sem repetir o domínio
+       em cada lugar que precisa dele. */
+    var APP = "https://clientes.inksadelivery.com.br";
   (function () {
     var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -2000,6 +2069,43 @@
       if (prox) alternaFundo(prox, (_profundidade || 0) + 1);
     }
 
+    /* ── O CÓDIGO DE CAMPANHA ATRAVESSA O SITE ─────────────────────────────
+       Os botões daqui levavam `?de=site` e `?de=site-lojas` CRAVADOS. Quem
+       chegasse por `inksadelivery.com.br/?de=guga-dez` era contado na visita
+       (o POST /api/public/visita já lia o parâmetro) e então clicava em
+       "Pedir agora" — e o clique ia pro app marcado como `site`. A campanha
+       media a chegada e perdia a conversão, que é a metade que importa.
+
+       O padrão de cada botão continua valendo quando ninguém veio por
+       campanha: sem `?de=` na URL, "Pedir agora" segue sendo `site` e a
+       vitrine segue sendo `site-lojas`. Distinguir os dois pontos de saída
+       tem valor próprio e não se perde.
+
+       O formato é o mesmo que o backend aceita em /api/campanha/atribuir —
+       conferir aqui evita mandar lixo de URL adiante como se fosse código. */
+    var DE = "";
+    try {
+      var _de = (new URLSearchParams(location.search).get("de") || "").trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]{1,31}$/.test(_de)) DE = _de;
+    } catch (e) {}
+
+    /* Troca o `de=` de um link que vá pro app do cliente, preservando o resto
+       da URL. Links pra outros destinos (Play Store, WhatsApp, painel) não são
+       tocados: só o app do cliente registra origem. */
+    function marcaOrigem(a) {
+      if (!DE || !a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("clientes.inksadelivery.com.br") === -1) return;
+      try {
+        var u = new URL(href);
+        u.searchParams.set("de", DE);
+        a.setAttribute("href", u.toString());
+      } catch (e) {}
+    }
+    if (DE) {
+      document.querySelectorAll('a[href*="clientes.inksadelivery.com.br"]').forEach(marcaOrigem);
+    }
+
     /* Vitrine de lojas -------------------------------------------------- */
     var secaoLojas = document.getElementById("secao-lojas");
     /* Há mais de uma cidade na lista? Decidido em mostraLojas, lido pelos
@@ -2021,7 +2127,18 @@
 
       var a = document.createElement("a");
       a.className = "loja";
-      a.href = "https://clientes.inksadelivery.com.br";
+      /* ⚠️ ATÉ 14/12/2026 TODO CARTÃO CAÍA NA HOME DO APP.
+         A pessoa clicava em "Burguer recanto" querendo o cardápio DELE e
+         chegava numa lista com onze lojas, pra procurar de novo o que já
+         tinha escolhido. A rota `restaurantes/:id` existe no app do cliente
+         desde sempre e o endpoint desta vitrine já mandava o `id` — faltava
+         só usá-lo. Sem `id` (nunca visto, mas o código não pode supor), cai
+         na home, que é o comportamento antigo: pior destino, nunca link
+         quebrado. */
+      var origem = DE || "site-lojas";   /* a campanha ganha do padrão */
+      a.href = loja.id
+        ? APP + "/restaurantes/" + encodeURIComponent(loja.id) + "?de=" + encodeURIComponent(origem)
+        : APP + "/?de=" + encodeURIComponent(origem);
 
       var marca = document.createElement("div");
       marca.className = "marca";
@@ -2053,8 +2170,29 @@
       n.className = "nome";
       n.textContent = nome;
 
+      /* Selo de ABERTA: vem de `is_open`, calculado pelo mesmo motor de
+         horário que abre a loja no app. A página não decide nada sobre
+         horário — ela repete o que o sistema já concluiu. */
+      if (loja.is_open) {
+        var selo = document.createElement("span");
+        selo.className = "selo selo-aberta";
+        selo.innerHTML = "<i></i>Aberta";
+        a.appendChild(selo);
+      }
+
       a.appendChild(marca);
       a.appendChild(n);
+
+      /* Promoção só quando o parceiro de fato cadastrou uma. Rótulo fixo do
+         tipo "ofertas" em todo cartão seria enfeite, e enfeite que mente
+         sobre desconto queima a confiança no primeiro clique. */
+      var promo = (loja.promo_label || "").trim();
+      if (promo) {
+        var sp = document.createElement("span");
+        sp.className = "selo selo-promo";
+        sp.textContent = promo;
+        a.appendChild(sp);
+      }
 
       var seg = SEGMENTOS[loja.segment] || loja.segment;
       /* A cidade só entra quando existe mais de uma. Com uma cidade só,
@@ -2096,6 +2234,17 @@
       });
       varias = cidades.length > 1;
 
+      /* ABERTAS PRIMEIRO. A lista chegava em ordem alfabética, então quem
+         pode receber pedido AGORA aparecia espalhado no meio de quem está
+         fechado — a Me Mimei, aberta, era o 5º cartão. Dentro de cada grupo
+         a ordem recebida é mantida (`sort` é estável), então nada mais muda
+         de lugar sozinho entre dois carregamentos. */
+      lista = lista.slice().sort(function (x, y) {
+        return (y.is_open ? 1 : 0) - (x.is_open ? 1 : 0);
+      });
+
+      var abertas = lista.filter(function (l) { return l.is_open; }).length;
+
       var cartoes = lista.map(cartaoDeLoja).filter(Boolean);
       if (!cartoes.length) return;   /* nada de verdade pra mostrar: some */
 
@@ -2103,6 +2252,20 @@
       if (legenda) {
         legenda.textContent = fraseDeCidades(cidades) +
           " A lista sai do próprio sistema — quando entra um parceiro novo, ele aparece aqui sozinho.";
+      }
+
+      /* O contador ao vivo entra ANTES da grade e só com pelo menos uma
+         aberta: de madrugada, "0 abertas agora" é a primeira coisa que o
+         visitante leria — verdadeira, e desanimadora sem ser útil. Com o
+         número escondido, a frase das cidades segue dizendo que as lojas
+         existem, que é o que a seção precisa provar fora do horário. */
+      if (abertas > 0 && legenda) {
+        var pill = document.createElement("span");
+        pill.className = "lojas-agora";
+        pill.innerHTML = "<i></i>" + (abertas === 1
+          ? "1 loja aberta agora"
+          : abertas + " lojas abertas agora");
+        legenda.insertAdjacentElement("afterend", pill);
       }
 
       cartoes.forEach(function (c) { grade.appendChild(c); });
