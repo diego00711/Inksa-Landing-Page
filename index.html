@@ -213,11 +213,32 @@
   .fita u { text-decoration: underline; text-underline-offset: 3px; }
   .fita:hover { filter: brightness(1.06); }
 
-  .perfis { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 2.5rem; }
-  .perfil { overflow: hidden; border-radius: 5px; border: 1px solid var(--linha); background: var(--fundo);
-            text-decoration: none; color: inherit; display: flex; flex-direction: column;
-            transition: transform .2s ease, box-shadow .2s ease; }
-  .perfil:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15,26,33,.13); }
+  /* ⚠️ 4 CARTÕES NUNCA PODEM VIRAR 3+1.
+     Era `auto-fit, minmax(16rem, 1fr)`, que enfia quantos couberem — e entre
+     ~820px e ~1150px cabiam exatamente três, deixando "Quero entregar"
+     sozinho numa segunda fila. Um órfão no fim da grade lê-se como erro de
+     montagem, e justamente no cartão do entregador, que é o lado que a gente
+     mais precisa recrutar.
+     `auto-fit` não sabe que são QUATRO: para ele 3+1 é tão bom quanto 2+2. Por
+     isso os pontos de corte são explícitos — 4 numa fila, senão 2x2, e uma
+     coluna só no celular. Nenhuma largura produz fila órfã. */
+  .perfis { display: grid; gap: 1.25rem; margin-top: 2.5rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1150px) { .perfis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:  560px) { .perfis { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Mesmo relevo da vitrine: raio de 12px e sombra em repouso. Antes o cartão
+     era um retângulo chapado que só ganhava profundidade no hover — e desde
+     que a vitrine passou a ter relevo, estes aqui pareciam de outra página. */
+  .perfil { overflow: hidden; border-radius: 12px; border: 1px solid var(--linha);
+            background: var(--fundo); text-decoration: none; color: inherit;
+            display: flex; flex-direction: column;
+            box-shadow: 0 1px 2px rgba(15,26,33,.04), 0 6px 16px rgba(15,26,33,.05);
+            transition: transform .24s cubic-bezier(.2,.7,.3,1), box-shadow .24s ease,
+                        border-color .24s ease; }
+  .perfil:hover { transform: translateY(-6px); border-color: var(--brasa);
+                  box-shadow: 0 2px 4px rgba(249,115,22,.10),
+                              0 22px 44px rgba(15,26,33,.15); }
   /* 200px, não 160: com o quadro baixo o object-fit: cover cortava cabeça e
      celular das fotos. As quatro capas são 4:3, então nesta altura quase não
      sobra nada pra cortar. */
@@ -279,6 +300,7 @@
               color: var(--musgo); display: block; margin-top: .5rem; }
 
   .grade { display: grid; gap: 1.15rem; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); margin-top: 2.4rem; }
+
   .cartao { background: var(--fundo); border: 1px solid var(--linha); padding: 1.5rem; border-radius: 5px; }
   .cinza .cartao { background: var(--fundo); }
   .cartao p { font-size: .94rem; color: var(--musgo); margin-top: .45rem; }
@@ -323,7 +345,31 @@
          padding: .55rem 1.1rem; border: 1px solid var(--linha); background: var(--fundo); color: var(--musgo);
          border-radius: 3px; cursor: pointer; }
   .aba[aria-selected="true"] { background: var(--brasa); color: #fff; border-color: var(--brasa); }
-  .niveis { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); margin-top: 1.5rem; }
+  /* ⚠️ AQUI A QUANTIDADE NÃO É FIXA e há TRÊS destas grades (uma por aba):
+     os níveis vêm de /api/club/levels e hoje são quatro, mas o admin pode
+     criar um quinto sem deploy. Então nada de número cravado — a `.de-quatro`
+     é posta pelo JS, e só quando a aba de fato montou quatro.
+     Importava corrigir: era o DIAMANTE que caía sozinho, o nível mais alto e
+     o único que esta seção existe pra fazer o leitor desejar. */
+  .niveis { display: grid; gap: 1rem; margin-top: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+
+  /* ⚠️ ESTE BLOCO PRECISA FICAR DEPOIS DE .perfis, .grade E .niveis.
+     `.de-quatro` empata em especificidade (0,1,0) com as três, então quem
+     vence é a última declarada. Posto antes, ele era lido e descartado em
+     silêncio — nenhum erro no console, e o Diamante seguia órfão. */
+  /* ⚠️ A REGRA DOS QUATRO É OPT-IN (`.de-quatro`), E ISSO FOI APRENDIDO CARO.
+     Primeiro eu apliquei os pontos de corte na própria `.grade` — e `.grade` é
+     usada em TRÊS seções, com 2, 4 e 3 cartões. As de 2 e de 3 passaram a ter
+     quatro colunas e abriram buraco à direita: consertei uma seção e quebrei
+     duas. Numa classe compartilhada, comportamento novo entra por opção de
+     quem chama, nunca por mudança do padrão.
+     Vale pra qualquer grade de EXATAMENTE quatro: 4 numa fila, 2x2 no meio,
+     1 no celular — nunca 3+1 com um órfão no fim. */
+  .de-quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .de-quatro > * { min-width: 0; }
+  @media (max-width: 1150px) { .de-quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:  560px) { .de-quatro { grid-template-columns: minmax(0, 1fr); } }
   .nivel { border: 1px solid var(--linha); border-radius: 5px; padding: 1.3rem; background: var(--fundo); }
   .nivel .top { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
   .nivel .nome { font-family: var(--display); font-size: 1.02rem; }
@@ -1190,7 +1236,7 @@
       entregador e o painel que administra tudo. Foi construído inteiro — não é
       cardápio em PDF com pedido pelo WhatsApp.
     </p>
-    <div class="grade">
+    <div class="grade de-quatro">
       <div class="cartao revela"><span class="ico">Cliente</span><h3>Do carrinho à porta</h3>
         <p>Frete calculado antes de fechar, pagamento em PIX, cartão ou dinheiro, acompanhamento no mapa ao vivo e chat com o entregador.</p></div>
       <div class="cartao revela"><span class="ico">Parceiro</span><h3>Painel e cozinha</h3>
@@ -1221,7 +1267,7 @@
       <button class="aba" role="tab" id="aba-ent" aria-controls="ent" aria-selected="false" tabindex="-1" data-alvo="ent">Entregador</button>
     </div>
 
-    <div class="niveis" id="cli" role="tabpanel" aria-labelledby="aba-cli" tabindex="0">
+    <div class="niveis de-quatro" id="cli" role="tabpanel" aria-labelledby="aba-cli" tabindex="0">
       <div class="nivel"><div class="top"><span class="nome">🥉 Bronze</span><span class="meta">2 pedidos/mês</span></div>
         <ul><li>Cupons exclusivos das lojas</li></ul></div>
       <div class="nivel"><div class="top"><span class="nome">🥈 Prata</span><span class="meta">5 pedidos/mês</span></div>
@@ -1240,7 +1286,7 @@
          SEGURANÇA: quem manda é /api/club/levels, e o JS reescreve esta
          tabela assim que a resposta chega. Se a API cair, o visitante vê
          estes valores — então mantenha-os certos, não invente. -->
-    <div class="niveis" id="par" role="tabpanel" aria-labelledby="aba-par" tabindex="0" hidden>
+    <div class="niveis de-quatro" id="par" role="tabpanel" aria-labelledby="aba-par" tabindex="0" hidden>
       <div class="nivel"><div class="top"><span class="nome">🥉 Bronze</span><span class="meta">Nível inicial</span></div>
         <ul><li>Selo Bronze</li></ul></div>
       <div class="nivel"><div class="top"><span class="nome">🥈 Prata</span><span class="meta">R$ 2.500/mês</span></div>
@@ -1251,7 +1297,7 @@
         <ul><li>Comissão de 10% em vez de 15%</li><li>Destaque na listagem para os clientes</li><li>Prioridade no suporte</li></ul></div>
     </div>
 
-    <div class="niveis" id="ent" role="tabpanel" aria-labelledby="aba-ent" tabindex="0" hidden>
+    <div class="niveis de-quatro" id="ent" role="tabpanel" aria-labelledby="aba-ent" tabindex="0" hidden>
       <div class="nivel"><div class="top"><span class="nome">🥉 Bronze</span><span class="meta">5 entregas/mês</span></div>
         <ul><li>Selo Bronze</li></ul></div>
       <div class="nivel"><div class="top"><span class="nome">🥈 Prata</span><span class="meta">10 entregas/mês</span></div>
@@ -2321,6 +2367,13 @@
     }
 
     function pintaNiveis(caixa, niveis, audiencia) {
+      /* Com exatamente QUATRO níveis a grade vira 4 / 2x2 / 1, nunca 3+1 —
+         e era o Diamante, o nível mais alto, que caía sozinho na segunda
+         fila. A classe é posta aqui e não no HTML porque a quantidade vem de
+         /api/club/levels e pode mudar sem deploy: com cinco, o auto-fit
+         original volta a mandar sozinho. */
+      caixa.classList.toggle("de-quatro", niveis.length === 4);
+
       var frag = document.createDocumentFragment();
       niveis.forEach(function (n, i) {
         var d = document.createElement("div");
