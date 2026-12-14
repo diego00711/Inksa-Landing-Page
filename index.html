@@ -200,6 +200,27 @@
   .lema { font-family: var(--mono); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
           color: var(--brasa-viva); display: block; margin-bottom: 1.2rem; }
   .heroi-logo { height: 58px; width: auto; margin-bottom: 1.8rem; display: block; }
+  /* ⚠️ NO CELULAR O LOGO APARECIA DUAS VEZES NA MESMA TELA.
+     Medido em 375x812: um no cabeçalho em y=155 e este em y=279 — 124px de
+     distância. Juntos empurravam o "Pedir agora" pra y=799, numa tela de 812:
+     sobrava um fio de 13px do botão, ou seja, na prática ninguém que chega
+     pelo celular vê o botão sem rolar. E é de celular que vem quase todo o
+     tráfego.
+     Esconder este é seguro porque `header.topo` é `position: sticky`: o logo
+     de cima acompanha a rolagem e a marca nunca sai da tela. No desktop os
+     dois continuam, que lá sobra altura e o do herói compõe a cena. */
+  @media (max-width: 560px) {
+    .heroi-logo { display: none; }
+    /* ⚠️ `.heroi p.grande`, NUNCA `.grande` sozinho: a classe é usada em meia
+       dúzia de seções e mexer nela mudaria a página inteira pra ganhar altura
+       numa só. O alvo é este parágrafo, neste lugar.
+       Medido em 360x740: ele ocupava 222px em sete linhas a 19,2px — corpo de
+       título, numa coluna de 360px. A 17,6px com entrelinha 1,5 a leitura no
+       celular fica melhor E sobram ~30px, que é o que faltava pro "Pedir
+       agora" caber inteiro nas telas baixas. */
+    .heroi p.grande { font-size: 1.1rem; line-height: 1.5; margin-top: 1.1rem; }
+    .heroi .botoes { margin-top: 1.5rem; }
+  }
 
   /* ── faixa da promoção ────────────────────────────────────────────────── */
   .fita { background: linear-gradient(90deg, var(--brasa) 0%, var(--brasa-viva) 100%); color: #fff;
