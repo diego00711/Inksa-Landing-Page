@@ -289,6 +289,12 @@
   .item .pontos { flex: 1; border-bottom: 1px dotted rgba(26,21,18,.4); transform: translateY(-.28em); }
   .item .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .item.forte { font-weight: 600; color: var(--brasa-esc); }
+  /* Abre a conta de uma linha logo abaixo dela, recuada. Sem isto o
+     "R$ 10,50" do entregador parece frete inflado, quando na verdade são duas
+     parcelas de naturezas diferentes: o frete que o cliente pagou e a coleta
+     que a plataforma banca. */
+  .item.sub { font-size: .76rem; color: rgba(26,21,18,.62); margin-top: .1rem;
+              padding-left: .9rem; }
   .comanda hr { border: none; border-top: 1px dashed rgba(26,21,18,.3); margin: .9rem 0; }
   .comanda .tot { display: flex; justify-content: space-between; font-weight: 600; }
   .comanda .pe { margin-top: 1.1rem; padding-top: .8rem; border-top: 1px dashed rgba(26,21,18,.3);
@@ -1175,7 +1181,11 @@
         </p>
         <div class="numeros revela">
           <div class="num"><b>15%</b><span>comissão sobre o pedido</span></div>
-          <div class="num"><b>96%</b><span>do frete vai pro entregador</span></div>
+          <!-- ⚠️ ERA 96% E FICOU DESATUALIZADO EM 10/12/2026, quando a taxa de
+               administração do frete foi a ZERO e nasceu a taxa de coleta.
+               O número vem de `financial_delivery_commission` (= 0) e
+               `courier_pickup_fee` (= R$ 2,50) em platform_settings. -->
+          <div class="num"><b>100%</b><span>do frete vai pro entregador</span></div>
           <div class="num"><b>Sexta</b><span>repasse toda semana</span></div>
         </div>
         <div class="grade" style="margin-top:2rem">
@@ -1192,10 +1202,20 @@
         <div class="tot" style="margin-top:.5rem"><span>Cliente paga</span><span>R$ 108,00</span></div>
         <hr>
         <div class="item"><span>Parceiro recebe</span><span class="pontos"></span><span class="val">R$ 85,00</span></div>
-        <div class="item"><span>Entregador recebe</span><span class="pontos"></span><span class="val">R$ 7,68</span></div>
-        <div class="item forte"><span>Fica com a Inksa</span><span class="pontos"></span><span class="val">R$ 15,32</span></div>
-        <div class="pe">Desses R$ 15,32 saem servidores, taxas de pagamento e o
-        trabalho de quem toca isso. O que sobrar tem destino combinado — role até o Dia I.</div>
+        <!-- ⚠️ ESTES NÚMEROS SÃO A CONTA QUE RODA, E ELA MUDOU EM 10/12/2026.
+             Antes: entregador R$ 7,68 (96% de 8) e Inksa R$ 15,32. Hoje o
+             repasse é `delivery_fee * (1 - 0) + 2,50` — o frete INTEIRO mais a
+             taxa de coleta, que sai da plataforma e não do cliente.
+             Conferido no pedido de 13/12/2026: frete R$ 10,16, entregador
+             recebeu R$ 12,66, `margem_frete` −2,50.
+             85,00 + 10,50 + 12,50 = 108,00. Mexeu num, confira a soma. -->
+        <div class="item"><span>Entregador recebe</span><span class="pontos"></span><span class="val">R$ 10,50</span></div>
+        <div class="item sub">frete R$ 8,00 + R$ 2,50 de coleta, que sai da Inksa</div>
+        <div class="item forte"><span>Fica com a Inksa</span><span class="pontos"></span><span class="val">R$ 12,50</span></div>
+        <div class="pe">A coleta paga a ida do entregador até a loja — esse trecho
+        existe em toda entrega e não entra no frete que você paga. Dos R$ 12,50 saem
+        servidores, taxas de pagamento e o trabalho de quem toca isso. O que sobrar
+        tem destino combinado — role até o Dia I.</div>
       </div>
     </div>
   </div>
@@ -1561,7 +1581,7 @@
     </div>
     <div class="creditos">
       <span>Inksa Delivery · Lages, SC · Atendimento seg a sex, 8h às 18h</span>
-      <span>Comissão de 15% (7,5% para Parceiro Fundador nos 6 primeiros meses) e repasse de 96% do frete, conforme configuração vigente.</span>
+      <span>Comissão de 15% (7,5% para Parceiro Fundador nos 6 primeiros meses) e repasse de 100% do frete mais R$ 2,50 de taxa de coleta por entrega, conforme configuração vigente.</span>
     </div>
   </div>
 </footer>
