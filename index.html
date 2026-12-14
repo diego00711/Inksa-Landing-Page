@@ -1490,12 +1490,29 @@
       Lages, ela fecha em qualquer cidade parecida — e o Brasil é feito delas.
     </p>
     <div class="grade">
-      <div class="cartao revela"><span class="ico">Agora</span><h3>Primeiro, a serra</h3>
-        <p>Lages de pé, com cardápio e entregador suficientes. Depois as cidades vizinhas, uma por vez.</p></div>
+      <!-- ⚠️ ESTE CARTÃO SE ESCREVE SOZINHO, com os mesmos números da vitrine.
+           Antes dizia "cardápio e entregador suficientes" — e "suficiente" não
+           é meta, é adjetivo: ninguém que lê consegue dizer se a Inksa está
+           perto ou longe, nem conferir daqui a três meses. Numa seção chamada
+           "O sonho", logo depois de prometer alcance nacional, vago lê-se como
+           conversa.
+           O número sai de /api/restaurants, a mesma chamada que já monta a
+           vitrine — então cresce sozinho e nunca vira mentira por esquecimento.
+           Se a API falhar, o texto de reserva abaixo continua de pé. -->
+      <div class="cartao revela"><span class="ico">Hoje</span><h3 id="sonho-titulo">Primeiro, a serra</h3>
+        <p id="sonho-agora">Lages de pé, com cardápio que dê conta da cidade. Depois
+        as vizinhas, uma por vez — e a primeira de fora já entrou.</p></div>
       <div class="cartao revela"><span class="ico">Depois</span><h3>O interior</h3>
         <p>Cidades onde os aplicativos nacionais atendem mal ou não atendem — que é justamente onde a diferença aparece.</p></div>
+      <!-- ⚠️ ESTES TRÊS NÚMEROS JÁ ESTÃO NO DEMONSTRATIVO logo acima na página.
+           Repetir aqui é de propósito: "comissão que cabe" era elogio que a
+           própria Inksa se dava, e elogio não se confere. 15%, 100% e sexta,
+           sim — e o leitor acabou de ver a conta fechando com eles.
+           Se algum mudar, muda nos dois lugares. -->
       <div class="cartao revela"><span class="ico">Sempre</span><h3>A mesma conta</h3>
-        <p>Crescer sem mexer no que faz sentido: comissão que cabe e repasse que o parceiro consegue conferir.</p></div>
+        <p>Em qualquer cidade, os números desta página: <strong>15%</strong> de comissão,
+        <strong>100%</strong> do frete para quem entrega e repasse <strong>toda sexta</strong>.
+        Crescer não é desculpa para piorar a conta de quem já está dentro.</p></div>
     </div>
   </div>
 </section>
@@ -2353,6 +2370,25 @@
           ? "1 loja aberta agora"
           : abertas + " lojas abertas agora");
         legenda.insertAdjacentElement("afterend", pill);
+      }
+
+      /* ── O CARTÃO "HOJE" DA SEÇÃO DO SONHO ──────────────────────────
+         Reaproveita a lista que já desceu: zero chamada a mais. Uma seção de
+         metas sem número nenhum não deixa ninguém conferir se a Inksa está
+         andando — e esta é justamente a seção em que ela pede pra ser levada
+         a sério. */
+      var alvoSonho = document.getElementById("sonho-agora");
+      if (alvoSonho) {
+        var nLojas = cartoes.length, nCidades = cidades.length;
+        var frase = nLojas + (nLojas === 1 ? " loja" : " lojas");
+        frase += nCidades > 1
+          ? " em " + nCidades + " cidades"
+          : (cidades[0] ? " em " + cidades[0] : "");
+        frase += ", no ar agora. ";
+        frase += nCidades > 1
+          ? "A primeira de fora de Lages já entrou; as próximas vêm uma por vez."
+          : "O próximo passo são as cidades vizinhas, uma por vez.";
+        alvoSonho.textContent = frase;
       }
 
       cartoes.forEach(function (c) { grade.appendChild(c); });
