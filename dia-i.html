@@ -1,125 +1,218 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dia I — Inksa Social | Inksa Delivery</title>
-    <meta name="description" content="No Dia I, toda a receita da Inksa Delivery no dia — depois de repassar os parceiros — é revertida em ações sociais. Acompanhe ao vivo e veja a prestação de contas de cada edição.">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6; color: #333; background: #f5f5f5;
-        }
-        .hero {
-            background: linear-gradient(135deg, #e11d48, #FF6B35, #F7931E);
-            color: #fff; text-align: center; padding: 56px 20px 48px;
-        }
-        .hero .heart { font-size: 3rem; }
-        .hero h1 { font-size: 2.4em; margin: 8px 0 6px; }
-        .hero p { max-width: 640px; margin: 0 auto; font-size: 1.05em; opacity: .95; }
-        .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; }
-        .card {
-            background: #fff; border-radius: 16px; padding: 24px;
-            box-shadow: 0 2px 10px rgba(0,0,0,.06); margin-top: 24px;
-        }
-        .card h2 { color: #F97316; font-size: 1.4em; margin-bottom: 12px; }
-        .badge {
-            display: inline-block; font-size: .75em; font-weight: 700;
-            padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em;
-        }
-        .badge.live { background: #dcfce7; color: #15803d; animation: pulse 1.6s infinite; }
-        .badge.scheduled { background: #dbeafe; color: #1d4ed8; }
-        .badge.ended { background: #e5e7eb; color: #374151; }
-        @keyframes pulse { 50% { opacity: .55; } }
-        .counter {
-            text-align: center; margin: 18px 0 6px;
-        }
-        .counter .label { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; }
-        .counter .value { font-size: 3em; font-weight: 800; color: #e11d48; line-height: 1.1; }
-        .counter .sub { color: #6b7280; font-size: .9em; }
-        .total-banner {
-            background: linear-gradient(135deg, #e11d48, #FF6B35); color: #fff;
-            border-radius: 16px; padding: 20px 24px; margin-top: 24px;
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-        }
-        .total-banner .t-label { font-weight: 600; }
-        .total-banner .t-value { font-size: 1.8em; font-weight: 800; }
-        .event {
-            border: 1px solid #eee; border-radius: 12px; padding: 16px 18px; margin-top: 14px;
-        }
-        .event .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline; }
-        .event .date { font-weight: 700; color: #111; }
-        .event .window { color: #6b7280; font-size: .85em; margin-left: 8px; }
-        .event .amount { color: #e11d48; font-weight: 800; font-size: 1.15em; }
-        .event .dest { margin-top: 8px; color: #374151; }
-        .event .dest strong { color: #111; }
-        .event a { color: #F97316; font-size: .9em; }
-        .muted { color: #6b7280; text-align: center; padding: 12px 0; }
-        .how { font-size: .95em; color: #4b5563; }
-        .how strong { color: #111; }
-        footer { text-align: center; padding: 28px 16px 40px; color: #6b7280; font-size: .9em; }
-        footer a { color: #F97316; text-decoration: none; }
-        @media (max-width: 520px) {
-            .hero h1 { font-size: 1.8em; }
-            .counter .value { font-size: 2.2em; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia I — Inksa Social | Inksa Delivery</title>
+<meta name="description" content="No Dia I, toda a receita da Inksa Delivery no dia — depois de repassar os parceiros — é revertida em ações sociais. Acompanhe ao vivo e veja a prestação de contas de cada edição.">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  /* ⚠️ ESTA PÁGINA USAVA OUTRA PALETA E PARECIA DE OUTRO PRODUTO.
+     Tinha gradiente #e11d48 (rosa), #FF6B35 e #F7931E, cartões brancos
+     arredondados e a fonte do sistema — nada disso existe no site. Quem
+     clicava em "Ver o Inksa Social" saía de uma página escura e sóbria e caía
+     noutra, vistosa, que não parecia da mesma empresa. Numa página cujo
+     assunto é confiança, isso custa caro.
+     Agora usa os tokens do index: mesmo breu, mesma marca, mesmas fontes.
+     ⚠️ O laranja da marca (#F97316) NÃO passa contraste sobre claro; aqui o
+     fundo é escuro, então ele serve de texto sem problema. Se algum bloco
+     claro voltar, texto laranja nele precisa de #C2410C. */
+  :root {
+    --breu:#0E1519; --breu-alt:#17252D; --neve:#E8EDF0;
+    --brasa:#F97316; --brasa-viva:#FF6B35; --brasa-esc:#C2410C;
+    --papel:#FBF7EE; --papel-tin:#1A1512; --ouro:#B4801A;
+    --display:"Archivo Black","Arial Black",system-ui,sans-serif;
+    --corpo:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:var(--corpo); line-height:1.65; color:var(--neve);
+         background:var(--breu); -webkit-font-smoothing:antialiased; }
+  a { color:var(--brasa); }
+  .dentro { max-width:60rem; margin:0 auto; padding:0 1.25rem; }
+
+  .topo { border-bottom:1px solid rgba(144,165,175,.16); }
+  .topo .dentro { display:flex; align-items:center; justify-content:space-between;
+                  gap:1rem; padding-top:.9rem; padding-bottom:.9rem; }
+  .topo img { height:30px; width:auto; display:block; }
+  .topo a.volta { font-size:.85rem; color:var(--neve); opacity:.75;
+                  text-decoration:none; }
+  .topo a.volta:hover { opacity:1; }
+
+  .heroi { padding:3.4rem 0 2.6rem; text-align:center;
+           background:radial-gradient(90% 120% at 50% 0,#1C2C35 0,var(--breu) 62%); }
+  .selo { display:inline-block; font-size:.72rem; letter-spacing:.14em;
+          text-transform:uppercase; font-weight:700; color:var(--brasa);
+          border:1px solid rgba(249,115,22,.4); border-radius:999px;
+          padding:.32rem .9rem; }
+  .heroi h1 { font-family:var(--display); font-weight:400; margin:1rem 0 .2rem;
+              font-size:clamp(2rem,6vw,3.1rem); line-height:1.06;
+              text-wrap:balance; }
+  .heroi h1 em { font-style:normal; color:var(--brasa); }
+  .heroi p { max-width:46ch; margin:1rem auto 0; opacity:.82; font-size:1.02rem; }
+
+  .bloco { padding:2.2rem 0; }
+  .cartao { background:var(--breu-alt); border:1px solid rgba(144,165,175,.16);
+            border-radius:10px; padding:1.5rem 1.6rem; margin-top:1.2rem; }
+  .cartao h2 { font-family:var(--display); font-weight:400; color:var(--neve);
+               font-size:1.25rem; margin-bottom:.5rem; }
+  .how { opacity:.8; font-size:.96rem; }
+  .how strong { color:var(--neve); opacity:1; }
+
+  /* O contador vive numa comanda de papel, a mesma peça que o site usa pra
+     mostrar a conta de um pedido. É a ligação visual com o index: lá o leitor
+     viu a linha da Inksa ser riscada; aqui ele vê o que ela virou. */
+  .comanda { background:var(--papel); color:var(--papel-tin);
+             font-family:var(--mono); border-radius:3px; padding:1.6rem 1.5rem;
+             position:relative; margin-top:1.2rem; }
+  .comanda::before, .comanda::after { content:""; position:absolute; left:0; right:0;
+    height:10px; background:radial-gradient(circle at 6px -2px,transparent 7px,var(--papel) 7px);
+    background-size:12px 12px; }
+  .comanda::before { top:-9px; transform:scaleY(-1); }
+  .comanda::after { bottom:-9px; }
+  .comanda h2 { font-family:var(--display); font-weight:400; color:var(--papel-tin);
+                font-size:1.05rem; text-align:center; margin:0; }
+  .comanda hr { border:none; border-top:1px dashed rgba(26,21,18,.3); margin:.9rem 0; }
+
+  .badge { display:inline-block; font-size:.68rem; font-weight:700;
+           padding:.25rem .7rem; border-radius:999px; text-transform:uppercase;
+           letter-spacing:.08em; font-family:var(--corpo); }
+  .badge.live { background:#DCFCE7; color:#15803D; }
+  .badge.live::before { content:"● "; animation:pulsa 1.6s infinite; }
+  .badge.scheduled { background:#FFEDD5; color:#9A3412; }
+  .badge.ended { background:rgba(26,21,18,.1); color:rgba(26,21,18,.65); }
+  @keyframes pulsa { 50% { opacity:.3; } }
+  @media (prefers-reduced-motion: reduce) { .badge.live::before { animation:none; } }
+
+  .counter { text-align:center; margin:1rem 0 .2rem; }
+  .counter .label { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em;
+                    color:rgba(26,21,18,.6); }
+  .counter .value { font-family:var(--display); font-weight:400; font-size:2.7rem;
+                    line-height:1.08; color:var(--brasa-esc); margin:.25rem 0;
+                    font-variant-numeric:tabular-nums; }
+  .counter .sub { color:rgba(26,21,18,.65); font-size:.85rem; }
+
+  .total-banner { border:1px solid rgba(249,115,22,.35);
+                  background:rgba(249,115,22,.08); border-radius:10px;
+                  padding:1.1rem 1.4rem; margin-top:1.2rem; display:flex;
+                  flex-wrap:wrap; align-items:center; justify-content:space-between;
+                  gap:.6rem; }
+  .total-banner .t-label { font-weight:600; }
+  .total-banner .t-value { font-family:var(--display); font-weight:400;
+                           font-size:1.7rem; color:var(--brasa);
+                           font-variant-numeric:tabular-nums; }
+
+  .event { border:1px solid rgba(144,165,175,.18); border-radius:8px;
+           padding:1rem 1.1rem; margin-top:.8rem; }
+  .event .top { display:flex; flex-wrap:wrap; justify-content:space-between;
+                gap:.4rem; align-items:baseline; }
+  .event .date { font-weight:700; color:var(--neve); font-family:var(--mono); }
+  .event .window { opacity:.6; font-size:.82rem; margin-left:.5rem; }
+  .event .amount { font-family:var(--display); font-weight:400; color:var(--brasa);
+                   font-size:1.1rem; font-variant-numeric:tabular-nums; }
+  .event .dest { margin-top:.5rem; opacity:.85; font-size:.93rem; }
+  .event .dest strong { color:var(--neve); opacity:1; }
+  .event a { font-size:.88rem; }
+  .muted { opacity:.62; text-align:center; padding:.9rem 0; }
+
+  .passos { display:grid; gap:1px; margin-top:1.2rem;
+            background:rgba(144,165,175,.18); border:1px solid rgba(144,165,175,.18);
+            border-radius:8px; overflow:hidden;
+            grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:760px) { .passos { grid-template-columns:1fr; } }
+  .passo { background:var(--breu-alt); padding:1.1rem 1.2rem;
+           display:grid; grid-template-columns:2.2rem 1fr; column-gap:.8rem; }
+  .passo b { grid-row:1 / span 2; font-family:var(--display); font-weight:400;
+             font-size:1.7rem; color:var(--brasa); opacity:.55; line-height:1; }
+  .passo h3 { margin:0 0 .2rem; font-size:.95rem; align-self:center;
+              font-family:var(--corpo); }
+  .passo p { font-size:.86rem; opacity:.75; }
+
+  footer { border-top:1px solid rgba(144,165,175,.16); margin-top:2.4rem;
+           padding:1.6rem 0 2.6rem; text-align:center; font-size:.88rem;
+           opacity:.7; }
+  footer a { text-decoration:none; }
+</style>
 </head>
 <body>
-    <div class="hero">
-        <div class="heart">💛</div>
-        <h1>Dia I — Inksa Social</h1>
-        <!-- "receita", nao "lucro": o que a Inksa doa vem ANTES de imposto e custo,
+
+<header class="topo">
+  <div class="dentro">
+    <a href="/"><img src="/assets/inksa-marca.png" alt="Inksa Delivery" width="365" height="224"></a>
+    <a class="volta" href="/">← Voltar ao site</a>
+  </div>
+</header>
+
+<div class="heroi">
+  <div class="dentro">
+    <span class="selo">💛 Inksa Social</span>
+    <!-- "receita", nao "lucro": o que a Inksa doa vem ANTES de imposto e custo,
          entao e maior que o lucro. Prometer lucro e prestar contas de receita
          faz a conta publicada nao bater com a promessa (auditoria A05,
          17/10/2026). Mesma regra em index.html e no /api/public/social-day. -->
-    <p>Um dia em que <strong>tudo o que fica com a plataforma</strong> — cada comissão e cada margem de frete,
-           depois de repassar os parceiros — é revertido em ações sociais na nossa comunidade. Você pede, a gente doa.</p>
+    <h1>Um dia em que a Inksa<br><em>não fica com nada</em>.</h1>
+    <p>Cada comissão e cada margem de frete, depois de repassar os parceiros,
+       vira doação. Você pede o de sempre, paga o de sempre.</p>
+  </div>
+</div>
+
+<div class="bloco">
+  <div class="dentro">
+
+    <!-- Edição atual / próxima (o JS só revela quando o admin habilita) -->
+    <div class="comanda" id="live-card" style="display:none">
+      <h2>Edição atual</h2>
+      <div style="text-align:center;margin-top:.6rem"><span class="badge" id="live-badge"></span></div>
+      <hr>
+      <div class="counter">
+        <div class="label" id="live-label"></div>
+        <div class="value" id="live-value"></div>
+        <div class="sub" id="live-sub"></div>
+      </div>
     </div>
 
-    <div class="container">
-        <!-- Evento atual / próximo (preenchido via API quando habilitado) -->
-        <div class="card" id="live-card" style="display:none">
-            <h2>Edição atual</h2>
-            <span class="badge" id="live-badge"></span>
-            <div class="counter">
-                <div class="label" id="live-label"></div>
-                <div class="value" id="live-value"></div>
-                <div class="sub" id="live-sub"></div>
-            </div>
-        </div>
-
-        <!-- Total acumulado -->
-        <div class="total-banner" id="total-banner" style="display:none">
-            <span class="t-label">Total doado em todas as edições</span>
-            <span class="t-value" id="total-value"></span>
-        </div>
-
-        <!-- Histórico / prestação de contas -->
-        <div class="card">
-            <h2>Prestação de contas</h2>
-            <p class="how" style="margin-bottom:8px">
-                Cada edição do Dia I aparece aqui com o valor arrecadado e o destino da doação — transparência total.
-            </p>
-            <div id="events"><p class="muted">Carregando…</p></div>
-        </div>
-
-        <!-- Como funciona -->
-        <div class="card">
-            <h2>Como funciona</h2>
-            <p class="how">
-                Durante a janela do evento, somamos a <strong>receita real da plataforma</strong>
-                (comissão dos pedidos + margem de frete) de todos os pedidos concluídos — os mesmos números
-                dos nossos relatórios internos. Ao final, <strong>100% desse valor</strong> é doado, e o
-                comprovante de cada edição é publicado nesta página.
-            </p>
-        </div>
+    <div class="total-banner" id="total-banner" style="display:none">
+      <span class="t-label">Total doado em todas as edições</span>
+      <span class="t-value" id="total-value"></span>
     </div>
 
-    <footer>
-        <a href="/">← Voltar para o site da Inksa Delivery</a>
-    </footer>
+    <div class="cartao">
+      <h2>Prestação de contas</h2>
+      <p class="how" style="margin-bottom:.4rem">
+        Cada edição aparece aqui com o valor arrecadado e o destino da doação.
+        Se der pouco, publicamos que deu pouco.
+      </p>
+      <div id="events"><p class="muted">Carregando…</p></div>
+    </div>
+
+    <div class="cartao">
+      <h2>Como funciona</h2>
+      <div class="passos">
+        <div class="passo"><b>1</b><h3>A data é anunciada</h3>
+          <p>Sai nos três aplicativos com antecedência. Ninguém é pego de surpresa.</p></div>
+        <div class="passo"><b>2</b><h3>Todo pedido conta</h3>
+          <p>Não existe produto especial nem preço diferente. Pedir naquele dia já é participar.</p></div>
+        <div class="passo"><b>3</b><h3>A conta é publicada</h3>
+          <p>Fechado o caixa, vai pro ar quanto deu, quem recebeu e o comprovante.</p></div>
+      </div>
+      <p class="how" style="margin-top:1.1rem">
+        Durante a janela do evento somamos a <strong>receita real da plataforma</strong>
+        (comissão dos pedidos + margem de frete) de todos os pedidos concluídos —
+        os mesmos números dos nossos relatórios internos. Ao final,
+        <strong>100% desse valor</strong> é doado, e o comprovante de cada edição
+        é publicado nesta página.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="dentro"><a href="/">← Voltar para o site da Inksa Delivery</a></div>
+</footer>
 
     <script>
         var API = 'https://inksa-auth-flask-dev.onrender.com';
