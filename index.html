@@ -51,6 +51,19 @@
     --brasa-viva: #FF6B35;
     --brasa-esc:  #C2410C;   /* hover de preenchimento */
     --brasa-veu:  #FFF1E8;
+    /* ── ÁREA LARANJA QUE CARREGA TEXTO ────────────────────────────────────
+       ⚠️ Existe porque --brasa NÃO PODE ficar atrás de texto. Medido: branco
+       sobre #F97316 dá 2,80, contra os 4,5 que texto normal exige — e isso
+       atingia o "Pedir agora", o "Baixar o app", a faixa de promoção, os
+       selos e as abas. Ou seja, exatamente os lugares onde a página pede uma
+       ação.
+       --brasa continua sendo a marca em tudo que é área SEM texto: trilho,
+       borda, véu, o fio decorativo.
+       No claro o fundo escurece e o texto fica branco (5,18). No escuro o
+       caminho é o inverso — ver o bloco do tema escuro, e o porquê está lá. */
+    --btn-fundo:       #C2410C;
+    --btn-fundo-forte: #9A3412;   /* hover */
+    --btn-texto:       #FFFFFF;
     --breu:      #0E1519;
     --breu-alt:  #17252D;
     --neve:      #E8EDF0;
@@ -80,6 +93,14 @@
       --tinta: #E8EDF0; --musgo: #90A5AF; --linha: rgba(144,165,175,.2);
       --brasa: #FF7A3D; --brasa-texto: #FF9A68; --brasa-esc: #FF9A68;
       --brasa-veu: #2A150C;
+      /* ⚠️ AQUI O CAMINHO É O INVERSO DO TEMA CLARO, e de propósito.
+         Escurecer o botão no escuro resolveria o texto e estragaria o botão:
+         #C2410C sobre o fundo #131C22 dá só 3,34 de contraste, então a peça
+         que mais importa na página quase se dissolveria no fundo.
+         Com laranja vivo e TEXTO ESCURO o texto ganha 6,93 e o botão continua
+         saltando do fundo. Os dois temas passam, cada um pelo caminho que
+         funciona nele. */
+      --btn-fundo: #FF7A3D; --btn-fundo-forte: #FF9A68; --btn-texto: #1A1512;
     }
   }
   :root[data-theme="dark"] {
@@ -87,6 +108,7 @@
     --tinta: #E8EDF0; --musgo: #90A5AF; --linha: rgba(144,165,175,.2);
     --brasa: #FF7A3D; --brasa-texto: #FF9A68; --brasa-esc: #FF9A68;
       --brasa-veu: #2A150C;
+      --btn-fundo: #FF7A3D; --btn-fundo-forte: #FF9A68; --btn-texto: #1A1512;
   }
 
   * { box-sizing: border-box; }
@@ -135,8 +157,8 @@
          text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
          border: 1px solid var(--brasa); cursor: pointer; font-family: var(--corpo);
          transition: transform .15s ease, background .15s ease; }
-  .btn-cheio { background: var(--brasa); color: #fff; }
-  .btn-cheio:hover { background: var(--brasa-esc); transform: translateY(-2px); }
+  .btn-cheio { background: var(--btn-fundo); color: var(--btn-texto); }
+  .btn-cheio:hover { background: var(--btn-fundo-forte); transform: translateY(-2px); }
   .btn-vazio { background: transparent; color: var(--brasa-texto); }
   .btn-vazio:hover { background: var(--brasa-veu); transform: translateY(-2px); }
   a:focus-visible, .btn:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible
@@ -223,7 +245,7 @@
   }
 
   /* ── faixa da promoção ────────────────────────────────────────────────── */
-  .fita { background: linear-gradient(90deg, var(--brasa) 0%, var(--brasa-viva) 100%); color: #fff;
+  .fita { background: linear-gradient(90deg, var(--btn-fundo) 0%, var(--btn-fundo-forte) 100%); color: var(--btn-texto);
           text-decoration: none; display: block; }
   .fita .in { max-width: var(--max); margin: 0 auto; padding: .85rem 1.5rem; display: flex;
               flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .9rem;
@@ -393,7 +415,7 @@
     :root:not([data-theme="light"]) .cinza .aba,
     :root:not([data-theme="light"]) .cinza .calc,
     :root:not([data-theme="light"]) .cinza .perfil { background: var(--fundo-3); }
-    :root:not([data-theme="light"]) .aba[aria-selected="true"] { background: var(--brasa); }
+    :root:not([data-theme="light"]) .aba[aria-selected="true"] { background: var(--btn-fundo); }
   }
   :root[data-theme="dark"] .cartao,
   :root[data-theme="dark"] .nivel,
@@ -405,14 +427,14 @@
   :root[data-theme="dark"] .cinza .aba,
   :root[data-theme="dark"] .cinza .calc,
   :root[data-theme="dark"] .cinza .perfil { background: var(--fundo-3); }
-  :root[data-theme="dark"] .aba[aria-selected="true"] { background: var(--brasa); }
+  :root[data-theme="dark"] .aba[aria-selected="true"] { background: var(--btn-fundo); }
 
   /* ── clube ────────────────────────────────────────────────────────────── */
   .abas { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: 2rem; }
   .aba { font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
          padding: .55rem 1.1rem; border: 1px solid var(--linha); background: var(--fundo); color: var(--musgo);
          border-radius: 3px; cursor: pointer; }
-  .aba[aria-selected="true"] { background: var(--brasa); color: #fff; border-color: var(--brasa); }
+  .aba[aria-selected="true"] { background: var(--btn-fundo); color: var(--btn-texto); border-color: var(--btn-fundo); }
   /* ⚠️ AQUI A QUANTIDADE NÃO É FIXA e há TRÊS destas grades (uma por aba):
      os níveis vêm de /api/club/levels e hoje são quatro, mas o admin pode
      criar um quinto sem deploy. Então nada de número cravado — a `.de-quatro`
@@ -493,7 +515,7 @@
                     border: 1px solid var(--linha); border-radius: 999px; padding: .32rem .7rem;
                     cursor: pointer; transition: all .15s; }
   .atalhos button:hover { border-color: var(--brasa); color: var(--brasa-texto); }
-  .atalhos button[aria-pressed="true"] { background: var(--brasa); border-color: var(--brasa); color: #fff; }
+  .atalhos button[aria-pressed="true"] { background: var(--btn-fundo); border-color: var(--btn-fundo); color: var(--btn-texto); }
 
   /* ── ALVO DE DEDO NO CELULAR ──────────────────────────────────────────────
      Medido em 390px: as pílulas de peso tinham 28px de altura, as abas do
@@ -672,7 +694,7 @@
      na grade ela invadia o espaço da linha seguinte, e numa loja com nome de
      duas linhas chegava a encostar. Nos cantos opostos as duas convivem sem
      se tocar, e o cartão continua sendo um retângulo. */
-  .loja .selo-promo { color: #fff; background: var(--brasa);
+  .loja .selo-promo { color: var(--btn-texto); background: var(--btn-fundo);
                       left: .55rem; right: auto; white-space: nowrap;
                       box-shadow: 0 2px 8px rgba(249,115,22,.35); }
   @keyframes pulsa { 0%,100% { opacity: 1; transform: scale(1); }
