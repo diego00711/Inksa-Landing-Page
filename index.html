@@ -295,6 +295,35 @@
      que a plataforma banca. */
   .item.sub { font-size: .76rem; color: rgba(26,21,18,.62); margin-top: .1rem;
               padding-left: .9rem; }
+  /* ── as duas linhas que só a comanda do Dia I tem ───────────────────────
+     O valor riscado é o ponto inteiro da peça: o leitor acabou de ver
+     "Fica com a Inksa R$ 12,50" na comanda de cima, e aqui vê o MESMO pedido
+     com a MESMA conta, mudando uma linha só. Riscar mostra o que foi abrido
+     mão; escrever R$ 0,00 sozinho não mostraria de onde o zero veio. */
+  .item.zero .val { text-decoration: line-through; text-decoration-thickness: 1px;
+                    opacity: .5; }
+  .item.zero .virou { font-weight: 600; margin-left: .45rem; text-decoration: none;
+                      opacity: 1; color: var(--papel-tin); white-space: nowrap; }
+  /* ⚠️ NO CELULAR OS TRÊS PEDAÇOS NÃO CABEM numa linha só. Medido em 375px:
+     o rótulo partia em "Fica com a" / "Inksa" e o valor novo partia entre
+     "R$" e "0,00" — a linha mais importante da peça, ilegível justamente no
+     aparelho de onde vem quase todo o tráfego.
+     Aqui a quebra passa a ser decidida, não sofrida: o valor novo ocupa a
+     linha inteira abaixo, alinhado à direita, embaixo do riscado. */
+  @media (max-width: 560px) {
+    .item.zero { flex-wrap: wrap; }
+    .item.zero .virou { flex: 0 0 100%; text-align: right; margin-left: 0;
+                        margin-top: .15rem; }
+  }
+  .item.doa { font-weight: 700; color: #B45309; margin-top: .15rem; }
+  .comanda .selo-dia { display: block; text-align: center; margin: .9rem 0 .2rem;
+                       font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+                       color: #B45309; }
+  /* Os 3 passos saíram da coluna estreita e foram pra largura inteira, embaixo
+     da comanda — em coluna única, lado a lado com a peça, eles disputavam a
+     atenção com ela. */
+  .passos.em-linha { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .passos.em-linha { grid-template-columns: 1fr; } }
   .comanda hr { border: none; border-top: 1px dashed rgba(26,21,18,.3); margin: .9rem 0; }
   .comanda .tot { display: flex; justify-content: space-between; font-weight: 600; }
   .comanda .pe { margin-top: 1.1rem; padding-top: .8rem; border-top: 1px dashed rgba(26,21,18,.3);
@@ -1569,16 +1598,43 @@
           <a class="btn btn-cheio" href="/dia-i">Ver o Inksa Social</a>
         </div>
       </div>
+      <!-- ⚠️ É O MESMO PEDIDO DA COMANDA LÁ DE CIMA, com os mesmos valores
+           (R$ 100 + R$ 8 → 85,00 / 10,50 / 12,50). Isso é o que faz a peça
+           funcionar: o leitor já viu essa conta fechar algumas telas antes,
+           então reconhece cada linha e enxerga sozinho que só UMA muda.
+           Números inventados aqui, ou um exemplo diferente do de cima,
+           matariam o efeito — e seriam mentira numa seção que existe
+           justamente para pedir confiança.
+           ⚠️ Mexeu na comanda de cima? Mexa aqui também. -->
       <div class="revela" style="align-self:center">
-        <p class="rotulo" style="color:var(--brasa-viva)">Como funciona</p>
-        <div class="passos" style="margin-top:1.2rem">
-          <div class="passo"><b>1</b><h3>A data é anunciada</h3>
-            <p>Sai nos três aplicativos com antecedência. Ninguém é pego de surpresa.</p></div>
-          <div class="passo"><b>2</b><h3>Todo pedido conta</h3>
-            <p>Não existe produto especial nem preço diferente. Pedir naquele dia já é participar.</p></div>
-          <div class="passo"><b>3</b><h3>A conta é publicada</h3>
-            <p>Fechado o caixa, vai pro ar quanto deu, quem recebeu e o comprovante.</p></div>
+        <div class="comanda" role="figure"
+             aria-label="O mesmo pedido de exemplo num Dia I: a parte da Inksa, de doze reais e cinquenta, vai inteira para a causa">
+          <div class="cab"><b>INKSA DELIVERY</b><small>Dia I · o mesmo pedido</small></div>
+          <div class="item"><span>Comida</span><span class="pontos"></span><span class="val">R$ 100,00</span></div>
+          <div class="item"><span>Entrega (5 km)</span><span class="pontos"></span><span class="val">R$ 8,00</span></div>
+          <div class="tot" style="margin-top:.5rem"><span>Cliente paga</span><span>R$ 108,00</span></div>
+          <hr>
+          <div class="item"><span>Parceiro recebe</span><span class="pontos"></span><span class="val">R$ 85,00</span></div>
+          <div class="item"><span>Entregador recebe</span><span class="pontos"></span><span class="val">R$ 10,50</span></div>
+          <div class="item zero"><span>Fica com a Inksa</span><span class="pontos"></span><span class="val">R$ 12,50</span><span class="virou">R$ 0,00</span></div>
+          <hr>
+          <div class="item doa"><span>Vai para a causa</span><span class="pontos"></span><span class="val">R$ 12,50</span></div>
+          <span class="selo-dia">Num Dia I</span>
+          <div class="pe">O parceiro recebe igual. O entregador recebe igual. Você paga
+          igual. A única linha que muda é a nossa — e ela vai a zero.</div>
         </div>
+      </div>
+    </div>
+
+    <div class="revela" style="margin-top:3.2rem">
+      <p class="rotulo" style="color:var(--brasa-viva)">Como funciona</p>
+      <div class="passos em-linha" style="margin-top:1.2rem">
+        <div class="passo"><b>1</b><h3>A data é anunciada</h3>
+          <p>Sai nos três aplicativos com antecedência. Ninguém é pego de surpresa.</p></div>
+        <div class="passo"><b>2</b><h3>Todo pedido conta</h3>
+          <p>Não existe produto especial nem preço diferente. Pedir naquele dia já é participar.</p></div>
+        <div class="passo"><b>3</b><h3>A conta é publicada</h3>
+          <p>Fechado o caixa, vai pro ar quanto deu, quem recebeu e o comprovante.</p></div>
       </div>
     </div>
   </div>
