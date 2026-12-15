@@ -288,7 +288,19 @@
   .item { display: flex; align-items: baseline; gap: .5rem; }
   .item .pontos { flex: 1; border-bottom: 1px dotted rgba(26,21,18,.4); transform: translateY(-.28em); }
   .item .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .item.forte { font-weight: 600; color: var(--brasa-esc); }
+  /* 🔴 ERA `var(--brasa-esc)` E SUMIA NO TEMA ESCURO.
+     A comanda é uma ILHA: o fundo dela é `--papel` (#FBF7EE), que NÃO muda
+     com o tema — de propósito, é papel de recibo. Mas `--brasa-esc` muda:
+     vira #FF9A68 no escuro, para funcionar sobre fundo escuro. Resultado,
+     medido: laranja claro sobre papel quase branco, contraste 1,95 contra os
+     4,5 exigidos. No tema claro dava 4,84 e passava — por isso nunca apareceu
+     a olho nu em quem desenvolve de dia.
+     Quem lê o site no celular em modo escuro, que hoje é muita gente, via a
+     linha MAIS IMPORTANTE do demonstrativo quase apagada.
+     ⚠️ Dentro desta comanda, cor é VALOR FIXO, nunca token que o tema
+     reescreve. Os demais (--papel, --papel-tin) são fixos; este era o único
+     fora da regra. */
+  .item.forte { font-weight: 600; color: #C2410C; }
   /* Abre a conta de uma linha logo abaixo dela, recuada. Sem isto o
      "R$ 10,50" do entregador parece frete inflado, quando na verdade são duas
      parcelas de naturezas diferentes: o frete que o cliente pagou e a coleta
